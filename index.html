@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matemática CPI · Curso interactivo</title>
+<meta name="claude:search" content="Curso interactivo de Matemática para el Curso Probatorio de Ingreso con 10 módulos: números reales, divisibilidad, fracciones, radicales, regla de tres, sistema métrico, álgebra, logaritmos, factoreo y ecuaciones. Cada módulo tiene una clase, una calculadora y ejercicios con corrección. Tema claro y colorido.">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:#fffbf2;color:#27214a;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(120deg,#ff4d6d,#ff9f1c 40%,#3a86ff 75%,#8338ec);color:#fff;padding:28px 18px;text-align:center}
+header h1{margin:0;font-size:clamp(1.6rem,5vw,2.6rem)}header p{margin:6px 0 0;opacity:.95}
+nav{position:sticky;top:0;z-index:5;background:#fffbf2ee;backdrop-filter:blur(6px);padding:8px;display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid #ffe3a3}
+nav a{flex:none;text-decoration:none;color:#fff;background:var(--c);padding:5px 12px;border-radius:99px;font-weight:700;font-size:.85rem}
+#bar{height:8px;background:#ffe9b8}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#06a77d,#3a86ff);transition:width .4s}
+main{max-width:860px;margin:auto;padding:14px}
+.mod{margin:26px 0;border-radius:22px;background:#fff;border:3px solid var(--c);overflow:hidden;box-shadow:0 8px 0 color-mix(in srgb,var(--c) 25%,#fff)}
+.mh{background:var(--c);color:#fff;padding:16px 18px}.mh small{opacity:.9;font-weight:700}.mh h2{margin:2px 0 0;font-size:1.4rem}
+.b{padding:6px 18px 18px}h3{color:var(--c);margin:20px 0 6px}
+.b p,.b li{margin:6px 0}ul{padding-left:20px}
+.rule{background:color-mix(in srgb,var(--c) 11%,#fff);border-left:6px solid var(--c);padding:8px 12px;border-radius:10px;margin:10px 0}
+.tip{background:#fff4b8;border-left:6px solid #ffc300;padding:8px 12px;border-radius:10px;margin:10px 0}
+.tool{background:#f0f7ff;border:2px dashed var(--c);border-radius:14px;padding:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}label{font-size:.78rem;font-weight:700;display:flex;flex-direction:column;gap:2px}
+input{font:inherit;padding:7px 10px;border:2px solid #cfd6ff;border-radius:10px;min-width:0;background:#fff;color:#27214a}input:focus{outline:3px solid color-mix(in srgb,var(--c) 40%,#fff);border-color:var(--c)}
+.row input{width:110px}button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:var(--c);color:#fff}
+button.g{background:#eef;color:#27214a}.res{margin-top:8px;font-weight:700}
+.ex{border:2px solid #eee;border-radius:14px;padding:10px 12px;margin:10px 0;background:#fffdf7}.ex.ok{border-color:#06a77d;background:#e9fff6}
+.ex .q{font-weight:700}.ex .row input{width:min(100%,260px)}.fb{margin-top:6px;font-weight:700}.so{display:none;margin-top:6px;background:#fff;border-radius:10px;padding:6px 10px;border:1px dashed var(--c)}
+.chips span{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:2px 12px;margin:2px;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border:1px solid #ddd;padding:5px 8px;text-align:left}th{background:color-mix(in srgb,var(--c) 15%,#fff)}
+.done{font-weight:800;color:#06a77d;margin:6px 0}footer{text-align:center;padding:20px;opacity:.7}
+</style></head><body>
+<header><h1>🧮 Matemática CPI</h1><p>Curso Probatorio de Ingreso · UNE · 10 módulos · clase primero, ejercicios al final</p></header>
+<div id="bar"><i></i></div><nav id="nav"></nav><main id="main"></main>
+<footer>Basado en los «Apuntes de Matemática» (Facultad de Ciencias Económicas, UNE) · Escribí los números sin puntos de miles</footer>
+<script>
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const N=s=>parseFloat(String(s).replace(',','.'));
+const M=[
+{e:'🔢',t:'Números reales y decimales',s:'Cap. 1',c:'#ff4d6d',
+l:`<h3>🧩 Orden para resolver</h3><p>Primero lo de adentro de los <b>( )</b>, después los <b>[ ]</b> y al final las <b>{ }</b>: siempre de adentro hacia afuera, como una cebolla.</p>
+<div class="rule">40 + [25 − (3 + 2)] → 40 + [25 − 5] → 40 + 20 = <b>60</b></div>
+<h3>👨‍👩‍👧 La familia de los números</h3><div class="chips"><span>ℕ naturales: 1, 2, 3…</span><span>ℤ enteros: …−2, −1, 0, 1…</span><span>ℚ racionales: a/b</span><span>ℚ′ irracionales: √2, π</span><span>ℝ reales: todos juntos</span></div>
+<ul><li><b>ℕ</b> sirve para contar. No alcanza para decir «−10° de temperatura».</li><li><b>ℤ</b> agrega el 0 y los negativos, pero no alcanza para «2,35 unidades de dinero».</li><li><b>ℚ</b> son las fracciones a/b con b ≠ 0. <b>ℚ′</b> tiene decimales infinitos que no se repiten. Juntos forman <b>ℝ</b>: cada real es un punto de la recta.</li></ul>
+<h3>🔁 Tres tipos de decimal</h3><table><tr><th>Tipo</th><th>Cómo es</th><th>Ejemplo</th></tr><tr><td>Exacto</td><td>termina</td><td>9/2 = 4,5</td></tr><tr><td>Periódico puro</td><td>se repite desde la coma</td><td>10/3 = 3,33…</td></tr><tr><td>Periódico mixto</td><td>un pedazo no se repite (anteperiodo) y otro sí</td><td>25/6 = 4,1666…</td></tr></table>
+<h3>🪄 Fracción generatriz (de decimal a fracción)</h3>
+<div class="rule"><b>Exacto:</b> sin coma ÷ 1 con tantos ceros como decimales. 0,75 = 75/100 = 3/4<br><b>Puro:</b> periodo ÷ tantos 9 como cifras del periodo. 0,777… = 7/9<br><b>Mixto:</b> (anteperiodo+periodo − anteperiodo) ÷ (9 por el periodo, 0 por el anteperiodo). 0,1777… = (17−1)/90 = 8/45</div>
+<h3>🕵️ Problemas con dos números</h3><div class="tip">Suma + diferencia = el <b>doble del mayor</b>. Suma − diferencia = el <b>doble del menor</b>.</div>`,
+tool:{n:'Fracción → decimal',l:['Numerador','Denominador'],f:([a,b])=>{a=N(a);b=N(b);if(!b||isNaN(a)||isNaN(b))return'Poné números (denominador distinto de 0)';const g=gcd(a,b);let d=Math.abs(b/g),t=d,p=0;while(t%2==0){t/=2;p++}while(t%5==0){t/=5;p++}const k=t==1?'exacto':p?'periódico mixto':'periódico puro';return`${a}/${b} = ${+(a/b).toFixed(10)}${t==1?'':'…'} → decimal <b>${k}</b> · irreducible ${a/g}/${b/g}`}},
+x:[['40 + [25 − (3 + 2)] =',['60'],'25 − 5 = 20 → 40 + 20 = 60'],['60 + [(4 + 2) − 5] =',['61'],'(4+2) = 6 → 6 − 5 = 1 → 60 + 1 = 61'],['Generatriz de 0,333…',['1/3'],'Periodo 3 ÷ 9 = 3/9 = 1/3'],['Generatriz de 1,7272…',['19/11'],'1 + 72/99 = 1 + 8/11 = 19/11'],['Generatriz de 0,355…',['16/45'],'(35 − 3)/90 = 32/90 = 16/45'],['La suma de dos números es 1250 y su diferencia 750. Hallá los números (los dos).',[250,1000],'Mayor = (1250+750)/2 = 1000 · menor = (1250−750)/2 = 250',1],['Un muchacho tiene 32 canicas entre las dos manos y en la derecha tiene 6 más que en la izquierda. ¿Cuántas en cada mano?',[13,19],'(32+6)/2 = 19 a la derecha · (32−6)/2 = 13 a la izquierda',1]]},
+
+{e:'🧱',t:'Potencias, divisibilidad, MCD y MCM',s:'Cap. 2',c:'#ff9f1c',
+l:`<h3>⚡ Potencia = multiplicar la base por sí misma</h3><p>5³ = 5 · 5 · 5 = 125. La <b>base</b> es el 5 y el <b>exponente</b> (3) cuenta cuántas veces se repite. La raíz hace el camino inverso: ∛125 = 5. Y recordá: cualquier número elevado a 0 vale <b>1</b>.</p>
+<h3>🕵️ Detective de la divisibilidad</h3><table><tr><th>Divisible por</th><th>Truco</th></tr><tr><td>2</td><td>termina en 0 o cifra par</td></tr><tr><td>5</td><td>termina en 0 o 5</td></tr><tr><td>3</td><td>la suma de sus cifras es múltiplo de 3 (123 → 6 ✔)</td></tr><tr><td>11</td><td>suma de cifras de lugar impar − suma de las de lugar par (desde la derecha) da 0 o múltiplo de 11</td></tr><tr><td>7</td><td>sacás la última cifra, la duplicás y la restás al resto. 343 → 34 − 6 = 28 ✔</td></tr></table>
+<h3>🌳 Factores primos</h3><p>Descomponer es romper el número en primos: 60 = 2² · 3 · 5.</p>
+<div class="rule"><b>MCD</b> (máximo común divisor): primos <u>comunes</u> con el <u>menor</u> exponente.<br><b>MCM</b> (mínimo común múltiplo): <u>todos</u> los primos con el <u>mayor</u> exponente.<br>12 = 2²·3 y 18 = 2·3² → MCD = 2·3 = <b>6</b> · MCM = 2²·3² = <b>36</b></div>
+<div class="tip">Con dos números: MCD × MCM = el producto. 6 · 36 = 216 = 12 · 18 ✔</div>`,
+tool:{n:'Calculadora MCD y MCM',l:['Número 1','Número 2'],f:([a,b])=>{a=N(a);b=N(b);if(!a||!b||a<0||b<0)return'Poné dos enteros positivos';const g=gcd(a,b);return`MCD = <b>${g}</b> · MCM = <b>${a*b/g}</b>`}},
+x:[['6³ =',['216'],'6 · 6 · 6 = 216'],['∛27 =',['3'],'3 · 3 · 3 = 27'],['MCD de 20 y 80',['20'],'20 = 2²·5 · 80 = 2⁴·5 → 2²·5 = 20'],['MCD de 33, 77 y 121',['11'],'33 = 3·11 · 77 = 7·11 · 121 = 11² → 11'],['MCM de 32 y 80',['160'],'32 = 2⁵ · 80 = 2⁴·5 → 2⁵·5 = 160'],['MCM de 18, 24 y 40',['360'],'18 = 2·3² · 24 = 2³·3 · 40 = 2³·5 → 2³·3²·5 = 360']]},
+
+{e:'🍕',t:'Números fraccionarios',s:'Cap. 3',c:'#2ec4b6',
+l:`<h3>🍕 Sumar y restar</h3><p>Hace falta el mismo denominador: buscá el <b>MCM</b> de los de abajo. 1/2 + 1/3 = 3/6 + 2/6 = <b>5/6</b>.</p>
+<h3>✖️ Multiplicar y dividir</h3><div class="rule">Multiplicar: arriba × arriba, abajo × abajo.<br>Dividir: «invertí» la segunda y multiplicá. (3/4) ÷ (9/8) = (3/4)·(8/9) = <b>2/3</b></div>
+<h3>🧮 Mixtos y enteros</h3><p>Un entero es una fracción con 1 abajo (5 = 5/1). Un mixto se pasa a fracción: 2 ½ = (2·2+1)/2 = 5/2.</p>
+<h3>🏗️ Fracción compleja</h3><p>Tiene operaciones arriba y/o abajo. Resolvé el numerador, resolvé el denominador y recién ahí dividí.</p>
+<h3>🔄 Fracción ↔ decimal</h3><ul><li>Fracción a decimal: dividí. 3/8 = 0,375.</li><li>Decimal a fracción: 0,25 = 25/100 = 1/4.</li><li>Con decimales, alineá bien la coma al sumar y restar.</li></ul>`,
+x:[['1/2 + 1/3 − 1/6 =',['2/3'],'3/6 + 2/6 − 1/6 = 4/6 = 2/3'],['2 ½ × 3/5 =',['3/2','1.5','11/2'],'(5/2)·(3/5) = 15/10 = 3/2'],['Convertí 3/8 a decimal',['0.375'],'3 ÷ 8 = 0,375'],['(3/4) ÷ (9/8) =',['2/3'],'(3/4)·(8/9) = 24/36 = 2/3'],['(1/2 + 1/3) ÷ (1/6) =',['5'],'1/2+1/3 = 5/6 → (5/6)·6 = 5']]},
+
+{e:'📐',t:'Radicales, regla de tres y porcentaje',s:'Cap. 4',c:'#7b2ff7',
+l:`<h3>🌱 Raíces y potencias son parientes</h3><div class="rule">√(a·b) = √a · √b · ⁿ√(aᵐ) = a<sup>m/n</sup> · √3 = 3<sup>1/2</sup></div>
+<h3>✂️ Simplificar radicales</h3><p>Sacá factores que salgan: √50 = √(25·2) = <b>5√2</b>. Los radicales «semejantes» se suman como si fueran letras: 2√2 + 3√2 = 5√2. Al multiplicar: √2·√6 = √12 = 2√3.</p>
+<h3>⚖️ Regla de tres</h3><ul><li><b>Directa</b>: si una sube, la otra sube (libros y plata).</li><li><b>Inversa</b>: si una sube, la otra baja (obreros y días).</li></ul>
+<div class="rule">Método práctico: a lo <b>directo</b> ponele + abajo y − arriba; a lo <b>inverso</b> al revés. x = (valor + · los +) ÷ (los −).</div>
+<h3>💯 Porcentaje</h3><p>18 % de 72 = 72 · 18 ÷ 100. Para saber qué % es una parte: parte ÷ total · 100 (129 de 860 → 15 %).</p>`,
+tool:{n:'Regla de tres',l:['Si A…','…es B','Entonces C…','d = directa, i = inversa'],f:([a,b,c,t])=>{a=N(a);b=N(b);c=N(c);if([a,b,c].some(isNaN)||!a||!c)return'Completá A, B y C';const i=String(t).trim().toLowerCase()=='i';return`x = <b>${+(i?a*b/c:b*c/a).toFixed(4)}</b> (${i?'inversa':'directa'})`}},
+x:[['√(4 · 25) =',['10'],'√4 · √25 = 2 · 5 = 10'],['Simplificá √50 (ej: 3√2)',['5√2'],'√50 = √(25·2) = 5√2'],['√2 · √6 simplificado',['2√3'],'√12 = √(4·3) = 2√3'],['Si 4 libros cuestan 20 $, ¿cuánto cuestan 3 docenas?',['180'],'3 docenas = 36 libros → 36 · 20 ÷ 4 = 180 $'],['Una cuadrilla tarda 14 días trabajando 8 h al día. Con 7 h por día, ¿cuántos días?',['16'],'Inversa: 14 · 8 ÷ 7 = 16 días'],['35 % de 180 =',['63'],'180 · 35 ÷ 100 = 63'],['¿Qué % de 860 es 129? (solo el número)',['15'],'129 ÷ 860 · 100 = 15 %']]},
+
+{e:'📏',t:'Sistema métrico decimal',s:'Cap. 5',c:'#06a77d',
+l:`<h3>🪜 La escalera de las unidades</h3><div class="chips"><span>km</span><span>hm</span><span>dam</span><span>m</span><span>dm</span><span>cm</span><span>mm</span></div>
+<p>Bajar un escalón = multiplicar; subir = dividir. Pero el «paso» depende de la medida:</p>
+<table><tr><th>Medida</th><th>Unidad</th><th>Paso por escalón</th></tr><tr><td>Longitud</td><td>metro (m)</td><td>× o ÷ 10</td></tr><tr><td>Superficie</td><td>m²</td><td>× o ÷ 100</td></tr><tr><td>Volumen</td><td>m³</td><td>× o ÷ 1000</td></tr><tr><td>Capacidad</td><td>litro (l = 1 dm³)</td><td>× o ÷ 10</td></tr><tr><td>Masa</td><td>gramo (g)</td><td>× o ÷ 10</td></tr></table>
+<div class="rule"><b>Agrarias:</b> 1 ha = 1 hm² · 1 a (área) = 1 dam² · 1 ca = 1 m². Entonces 1 ha = 100 a.</div>
+<h3>⏱️ Números complejos (varias unidades juntas)</h3><p>Pasá todo a la unidad más chica: 1 día = 24 h · 1 h = 60 min · 1 min = 60 s · 1° = 60′ = 3600″.</p><div class="tip">2 días y 16 min → 2·86400 + 16·60 = 173760 s</div>`,
+x:[['8 m a dm',['80'],'1 escalón de 10: 8 · 10 = 80'],['15 dam a cm',['15000'],'dam → m → dm → cm: 15 · 1000 = 15000'],['12 cl a l',['0.12'],'cl → l son 2 escalones: 12 ÷ 100 = 0,12'],['9 m² a dm²',['900'],'1 escalón en superficie = ×100 → 900'],['7 ha a a',['700'],'1 ha = 100 a → 700'],['6 m³ a cm³',['6000000'],'2 escalones de ×1000: 6 · 10⁶'],['2 días y 16 min a segundos',['173760'],'172800 + 960 = 173760']]},
+
+{e:'🔤',t:'Álgebra: términos, polinomios y resto',s:'Cap. 6',c:'#3a86ff',
+l:`<h3>🧠 Vocabulario</h3><ul><li><b>Término</b>: coeficiente + letras con exponente. En 3x²y: coeficiente 3, <b>grado absoluto</b> 2+1 = 3.</li><li><b>Monomio</b> 1 término · <b>binomio</b> 2 · <b>trinomio</b> 3 · <b>polinomio</b> varios.</li><li><b>Semejantes</b>: misma parte literal → se suman los coeficientes. 3a + 5a − 2a = <b>6a</b>.</li></ul>
+<h3>➕➖ Sumar y restar</h3><div class="rule">Sumar: reducí los semejantes. Restar: <b>cambiá los signos del sustraendo</b> y sumá. (a+b) − (a−b) = a+b−a+b = <b>2b</b></div>
+<h3>✖️ Multiplicar</h3><div class="rule">Signos iguales dan +, distintos dan −. Coeficientes se multiplican y los <b>exponentes se suman</b>: x²·x³ = x⁵. Polinomio · monomio: repartí a cada término.</div>
+<h3>➗ Dividir</h3><p>Exponentes se restan. Entre polinomios: ordená, dividí el primer término, multiplicá por el divisor, restá, y repetí hasta que el resto sea 0.</p>
+<h3>🎯 Teorema del resto y Ruffini</h3><div class="rule">El resto de dividir P(x) entre (x − a) es <b>P(a)</b>. Para (bx − a) se usa x = a/b. Ruffini lo hace en tabla: bajás el primer coeficiente, lo multiplicás por a, lo sumás al siguiente y seguís.</div>`,
+tool:{n:'Resto y cociente (Ruffini)',l:['Coeficientes: 1,-3,2,-2','a (divide por x − a)'],f:([p,a])=>{const k=p.split(/[,;\s]+/).filter(Boolean).map(N);a=N(a);if(!k.length||k.some(isNaN)||isNaN(a))return'Ej: coeficientes 1,-3,2,-2 y a = -1';let r=0;const q=k.map(c=>r=r*a+c);const R=q.pop();return`Resto = <b>${R}</b> · coeficientes del cociente: ${q.join(', ')||'—'}`}},
+x:[['(−5x³y) · (xy²) =',['-5x4y3'],'−5 · x³⁺¹ · y¹⁺² = −5x⁴y³'],['(3a + 2b − c) + (2a + 3b + c) =',['5a+5b','5b+5a'],'3a+2a = 5a · 2b+3b = 5b · −c+c = 0'],['(a + b) − (a − b) =',['2b'],'a + b − a + b = 2b'],['(3x³ − x²) · (−2x) =',['-6x4+2x3','2x3-6x4'],'−6x⁴ + 2x³'],['Resto de (x² − 2x + 3) ÷ (x − 1)',['2'],'P(1) = 1 − 2 + 3 = 2'],['Resto de (x³ − 3x² + 2x − 2) ÷ (x + 1)',['-8'],'P(−1) = −1 − 3 − 2 − 2 = −8'],['Resto de (6x³ + x² + 3x + 5) ÷ (2x + 1)',['3'],'x = −1/2 → 6(−1/8) + 1/4 − 3/2 + 5 = 3']]},
+
+{e:'🔬',t:'Potencias, radicales y logaritmos',s:'Cap. 7',c:'#f72585',
+l:`<h3>⚡ Signo de las potencias</h3><ul><li>Base negativa y exponente <b>par</b> → positivo: (−2)² = 4.</li><li>Base negativa y exponente <b>impar</b> → negativo: (−2)³ = −8.</li></ul>
+<div class="rule">(a+b)² = a² + 2ab + b² · (a+b)³ = a³ + 3a²b + 3ab² + b³</div>
+<h3>🪄 Racionalizar</h3><p>Sacar la raíz del denominador: 1/√2 = √2/2. Si hay suma de raíces, usá la <b>conjugada</b>: (√a + √b)(√a − √b) = a − b.</p>
+<h3>🔑 Logaritmos</h3><div class="rule"><b>log<sub>b</sub> N = x</b> significa <b>bˣ = N</b>. Ej.: log₂ 8 = 3 porque 2³ = 8.</div>
+<ul><li>Base 10 → logaritmos vulgares. Base e = 2,718… → naturales.</li><li>log 1 = 0 · log de la base = 1 · los negativos <b>no tienen</b> logaritmo.</li><li>Mayores que 1 → log positivo · entre 0 y 1 → log negativo.</li></ul>
+<div class="rule">log(A·B) = log A + log B · log(A/B) = log A − log B · log Aⁿ = n·log A · log ⁿ√A = (log A)/n · cambio de base: log<sub>b</sub>A = log<sub>a</sub>A ÷ log<sub>a</sub>b</div>`,
+tool:{n:'Calculadora de logaritmos',l:['Base b','Número N'],f:([b,n])=>{b=N(b);n=N(n);if(!(b>0)||b==1||!(n>0))return'Base positiva y distinta de 1; N positivo (los negativos no tienen log)';return`log<sub>${b}</sub>(${n}) = <b>${+(Math.log(n)/Math.log(b)).toFixed(6)}</b>`}},
+x:[['Desarrollá (x + 2)²',['x2+4x+4','4+4x+x2'],'x² + 2·x·2 + 2² = x² + 4x + 4'],['(−2)³ =',['-8'],'Exponente impar de un negativo → −8'],['log₂ 32 =',['5'],'2⁵ = 32'],['log₁₀ 0,01 =',['-2'],'10⁻² = 0,01 (menor que 1 → negativo)'],['Racionalizá 6/√3',['2√3'],'6√3/3 = 2√3'],['(√7)² =',['7'],'El cuadrado cancela la raíz']]},
+
+{e:'🧩',t:'Descomposición factorial',s:'Cap. 8',c:'#fb5607',
+l:`<p>Factorizar es el camino inverso a multiplicar: convertir una suma en un <b>producto</b>. Prueba final: multiplicá los factores y tiene que volver al original.</p>
+<table><tr><th>Caso</th><th>Pista</th><th>Ejemplo</th></tr>
+<tr><td>I · Factor común</td><td>sacá lo que se repite</td><td>3x² + 6x = 3x(x + 2)</td></tr>
+<tr><td>II · Agrupación</td><td>agrupá de a pares</td><td>ax+bx+ay+by = (a+b)(x+y)</td></tr>
+<tr><td>III · Trinomio cuadrado perfecto</td><td>a² ± 2ab + b²</td><td>x²+6x+9 = (x+3)²</td></tr>
+<tr><td>IV · Diferencia de cuadrados</td><td>a² − b²</td><td>x²−25 = (x+5)(x−5)</td></tr>
+<tr><td>V · x² + bx + c</td><td>dos números que suman b y multiplican c</td><td>x²+5x+6 = (x+2)(x+3)</td></tr>
+<tr><td>VI · ax² + bx + c</td><td>multiplicá y dividí por a</td><td>2x²+7x+3 = (2x+1)(x+3)</td></tr>
+<tr><td>VII · Cubo perfecto</td><td>a³ ± 3a²b + 3ab² ± b³</td><td>x³+6x²+12x+8 = (x+2)³</td></tr>
+<tr><td>Evaluación</td><td>probá divisores del término libre hasta que el resto sea 0</td><td>x³−6x²+11x−6 = (x−1)(x−2)(x−3)</td></tr></table>
+<div class="tip">Siempre empezá preguntándote: ¿hay un factor común? Después contá los términos: 2 → diferencia de cuadrados, 3 → trinomio, 4 → agrupación o cubo.</div>`,
+x:[['Factorizá 3x² + 6x',['3xx+2'],'Factor común 3x'],['Factorizá ax + bx + ay + by',['a+bx+y','x+ya+b'],'x(a+b) + y(a+b) = (a+b)(x+y)'],['Factorizá x² + 6x + 9',['x+32','x+3x+3'],'Trinomio cuadrado perfecto: (x+3)²'],['Factorizá x² − 25',['x+5x-5','x-5x+5'],'Diferencia de cuadrados'],['Factorizá x² + 5x + 6',['x+2x+3','x+3x+2'],'2 + 3 = 5 y 2 · 3 = 6'],['Factorizá 2x² + 7x + 3',['2x+1x+3','x+32x+1'],'(2x+1)(x+3) = 2x²+6x+x+3 ✔'],['Factorizá x³ + 6x² + 12x + 8',['x+23','x+2x+2x+2'],'Cubo perfecto: (x+2)³'],['Factorizá x³ − 6x² + 11x − 6',['x-1x-2x-3','x-1x-3x-2','x-2x-1x-3','x-2x-3x-1','x-3x-1x-2','x-3x-2x-1'],'Evaluación: x=1 da 0 → divisor (x−1); luego x²−5x+6 = (x−2)(x−3)']]},
+
+{e:'🔗',t:'MCD, MCM y fracciones algebraicas',s:'Cap. 9',c:'#8338ec',
+l:`<h3>🎯 Mismo método que con números, pero con letras</h3><ol><li>Factorizá cada expresión.</li><li><b>MCD</b>: factores comunes con el <u>menor</u> exponente.</li><li><b>MCM</b>: todos los factores con el <u>mayor</u> exponente.</li></ol>
+<div class="rule">MCD(6a²b, 9ab²) = <b>3ab</b> · MCM(2x, 3x²) = <b>6x²</b></div>
+<h3>🍕 Fracciones algebraicas</h3><ul><li><b>Simplificar</b>: factorizá arriba y abajo y cancelá iguales. (x²−9)/(x+3) = (x+3)(x−3)/(x+3) = x − 3</li><li><b>Sumar/restar</b>: denominador común con el MCM. 1/x + 1/y = (y + x)/(xy)</li><li><b>Multiplicar</b>: arriba con arriba, abajo con abajo (simplificá antes).</li><li><b>Dividir</b>: invertí la segunda.</li><li><b>Compleja</b>: resolvé numerador y denominador por separado y dividí.</li></ul>
+<div class="tip">Cancelá solo <b>factores</b> (productos), nunca sumandos.</div>`,
+x:[['MCD de 6a²b y 9ab²',['3ab'],'Coeficiente: MCD(6,9)=3 · letras comunes con menor exponente: a·b'],['MCM de 2x y 3x²',['6x2'],'MCM(2,3)=6 · x con mayor exponente: x²'],['MCD de x² − 1 y x² + x',['x+1'],'(x+1)(x−1) y x(x+1) → común: x+1'],['MCM de (x − 1) y (x + 1)',['x2-1','x-1x+1','x+1x-1'],'Se multiplican: x² − 1'],['Simplificá (x² − 9)/(x + 3)',['x-3'],'(x+3)(x−3)/(x+3) = x − 3'],['1/x + 1/y =',['x+y/xy','y+x/xy','x+y/yx','y+x/yx'],'(y + x)/(xy)']]},
+
+{e:'⚖️',t:'Ecuaciones y sistemas',s:'Cap. 10',c:'#00b4d8',
+l:`<h3>⚖️ La balanza</h3><p>Una ecuación es una balanza: lo que hacés de un lado, lo hacés del otro. Despejá la incógnita.</p>
+<h3>🍕 Con denominadores</h3><div class="rule">Multiplicá <b>todo</b> por el MCM de los denominadores. x/2 + x/3 = 5 → (×6) 3x + 2x = 30 → x = <b>6</b></div>
+<h3>🔤 Ecuaciones literales</h3><p>Son iguales, pero algunos números son letras (a, b, c) y se tratan como constantes: ax = b → x = b/a.</p>
+<h3>🤝 Sistemas de 2 ecuaciones</h3><ul><li><b>Igualación</b>: despejás la misma letra en las dos y las igualás.</li><li><b>Sustitución</b>: despejás una letra y la reemplazás en la otra.</li><li><b>Reducción</b>: sumás o restás las ecuaciones para que una letra desaparezca.</li></ul>
+<div class="rule">x + y = 10 y x − y = 2 → sumando: 2x = 12 → x = 6 → y = 4</div>`,
+tool:{n:'Resolvé a₁x + b₁y = c₁ y a₂x + b₂y = c₂',l:['a₁','b₁','c₁','a₂','b₂','c₂'],f:v=>{const[a,b,c,d,e,f]=v.map(N);if(v.some(isNaN))return'Completá los 6 números';const D=a*e-b*d;if(!D)return'No tiene solución única (rectas paralelas o iguales)';return`x = <b>${+((c*e-b*f)/D).toFixed(6)}</b> · y = <b>${+((a*f-c*d)/D).toFixed(6)}</b>`}},
+x:[['x/2 + x/3 = 5 → x =',['6'],'×6: 3x + 2x = 30 → x = 6'],['(x + 1)/2 = (x − 1)/3 + 2 → x =',['7'],'×6: 3x+3 = 2x−2+12 → x = 7'],['Despejá x: x/a + x/b = 1',['ab/a+b','ba/a+b','ab/b+a','ba/b+a'],'x(b + a)/(ab) = 1 → x = ab/(a + b)'],['x + y = 10 y x − y = 2 (x e y)',[6,4],'Sumando: 2x = 12 → x = 6, y = 4',1],['3x + 2y = 12 y x + y = 5 (x e y)',[2,3],'De la 2ª: x = 5 − y → 15 − 3y + 2y = 12 → y = 3, x = 2',1],['2x + y = 7 y x − y = 2 (x e y)',[3,1],'Sumando: 3x = 9 → x = 3, y = 1',1]]}
+];
+const norm=s=>String(s).toLowerCase().replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/[*·×^()]/g,'').replace(/√|raiz|sqrt/g,'r').replace(/,/g,'.').replace(/²/g,'2').replace(/³/g,'3').replace(/⁴/g,'4');
+function ok(it,val){if(it[3]){const n=(String(val).replace(/,/g,'.').match(/-?\d+(\.\d+)?/g)||[]).map(Number).sort((a,b)=>a-b),e=[...it[1]].sort((a,b)=>a-b);return JSON.stringify(n)==JSON.stringify(e)}const v=norm(val);return v!==''&&it[1].some(a=>norm(a)==v||(!isNaN(v)&&!isNaN(norm(a))&&+v==+norm(a)))}
+let total=0,done=0;const main=document.getElementById('main'),nav=document.getElementById('nav');
+M.forEach((m,i)=>{total+=m.x.length;m.d=0;
+nav.insertAdjacentHTML('beforeend',`<a href="#m${i+1}" style="--c:${m.c}">${m.e} ${i+1}</a>`);
+const s=document.createElement('section');s.className='mod';s.id='m'+(i+1);s.style.setProperty('--c',m.c);
+let h=`<div class="mh"><small>MÓDULO ${i+1} · ${m.s}</small><h2>${m.e} ${m.t}</h2></div><div class="b"><h3 style="margin-top:14px">📚 La clase</h3>${m.l}`;
+if(m.tool)h+=`<h3>🛠️ Probá vos: ${m.tool.n}</h3><div class="tool"><div class="row">${m.tool.l.map(l=>`<label>${l}<input></label>`).join('')}<button>Calcular</button></div><div class="res"></div></div>`;
+h+=`<h3>✏️ Ejercicios propuestos</h3><div class="done" hidden>🎉 ¡Módulo completo!</div>`;
+m.x.forEach((it,j)=>{h+=`<div class="ex" data-j="${j}"><div class="q">${j+1}) ${it[0]}</div><div class="row"><input placeholder="Tu respuesta"><button>Comprobar</button><button class="g">Ver solución</button></div><div class="fb"></div><div class="so">💡 ${it[2]}<br>Respuesta: <b>${it[3]?it[1].join(' y '):it[1][0]}</b></div></div>`});
+s.innerHTML=h+'</div>';main.appendChild(s);
+if(m.tool){const t=s.querySelector('.tool');t.querySelector('button').onclick=()=>{t.querySelector('.res').innerHTML=m.tool.f([...t.querySelectorAll('input')].map(x=>x.value))}}
+s.querySelectorAll('.ex').forEach(el=>{const it=m.x[el.dataset.j],inp=el.querySelector('input'),fb=el.querySelector('.fb'),[b1,b2]=el.querySelectorAll('button');
+const chk=()=>{if(ok(it,inp.value)){fb.textContent='✅ ¡Correcto!';fb.style.color='#06a77d';if(!el.classList.contains('ok')){el.classList.add('ok');done++;m.d++;document.querySelector('#bar i').style.width=done/total*100+'%';if(m.d==m.x.length)s.querySelector('.done').hidden=false}}else{fb.textContent='🤔 Todavía no. Revisá y probá de nuevo, o mirá la solución.';fb.style.color='#e63946'}};
+b1.onclick=chk;inp.onkeydown=e=>{if(e.key=='Enter')chk()};b2.onclick=()=>{el.querySelector('.so').style.display='block'}});
+});
+</script></body></html>
